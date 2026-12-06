@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Auto3T",
+  "short_name": "Auto3T",
+  "description": "Auto: Track. Tape. Torrent.",
+  "icons": [
+    {
+      "src": "/assets/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#f0d4ac",
+  "background_color": "#00202f",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone"
+}

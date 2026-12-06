@@ -8,10 +8,6 @@ concurrency:
   group: docker-publish-${{ github.repository }}
   cancel-in-progress: false
 
-permissions:
-  contents: read
-  packages: write
-
 jobs:
   pre-commit:
     uses: ./.github/workflows/precommit.yml
@@ -19,6 +15,10 @@ jobs:
   build-release:
     runs-on: ubuntu-latest
     needs: pre-commit
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout repository

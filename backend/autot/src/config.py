@@ -30,6 +30,7 @@ class ConfigType(TypedDict):
     DJANGO_DEBUG: bool
     IMDB_DB_URL: str | None
     IMDB_DB_API_KEY: str | None
+    TRUSTED_ORIGINS: list[str] | None
 
 
 def get_config() -> ConfigType:
@@ -57,6 +58,9 @@ def get_config() -> ConfigType:
         "DJANGO_DEBUG": bool(environ.get("DJANGO_DEBUG", False)),
         "IMDB_DB_URL": environ.get("IMDB_DB_URL"),
         "IMDB_DB_API_KEY": environ.get("IMDB_DB_API_KEY"),
+        "TRUSTED_ORIGINS": (
+            [i.strip() for i in environ.get("TRUSTED_ORIGINS").split(",")] if environ.get("TRUSTED_ORIGINS") else []
+        ),
     }
 
     return config
